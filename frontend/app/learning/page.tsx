@@ -37,7 +37,7 @@ export default function LearningPage() {
 
   return (
     <div>
-      <div className="page-title">Learning Review</div>
+      <div className="page-title">Learning review</div>
       <div className="page-subtitle">
         System self-assessment — weight recommendations, agent value, and threshold calibration
         {lr.generatedAt && (

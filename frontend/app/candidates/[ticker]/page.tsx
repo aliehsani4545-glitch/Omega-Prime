@@ -9,6 +9,7 @@ import { Loading } from '../../../components/Loading';
 import { Pill } from '../../../components/Pill';
 import { Bar } from '../../../components/Bar';
 import { StatCard } from '../../../components/StatCard';
+import { formatLabel } from '../../../lib/format';
 
 const COMPONENT_LABELS: Record<string, string> = {
   realityDivergence: 'Reality Divergence',
@@ -57,7 +58,7 @@ export default function CandidateDetailPage({ params }: PageProps) {
 
       {c.theme && (
         <div style={{ marginBottom: 16 }}>
-          <span className="tag">{c.theme}</span>
+          <span className="tag">{formatLabel(c.theme)}</span>
         </div>
       )}
 
@@ -101,7 +102,7 @@ export default function CandidateDetailPage({ params }: PageProps) {
           {c.portfolioRole && (
             <div className="panel" style={{ marginBottom: 12 }}>
               <div className="panel-title">Portfolio Role</div>
-              <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{c.portfolioRole}</p>
+              <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{formatLabel(c.portfolioRole)}</p>
             </div>
           )}
 

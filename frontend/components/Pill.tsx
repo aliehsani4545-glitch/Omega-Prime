@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { formatLabel } from '../lib/format';
 
 type PillVariant =
   | 'offensive'
@@ -61,7 +62,7 @@ interface PillProps {
 
 export function Pill({ label, variant = 'default' }: PillProps) {
   const cls = VARIANT_CLASS[variant] || 'pill-gray';
-  return <span className={`pill ${cls}`}>{label}</span>;
+  return <span className={`pill ${cls}`}>{formatLabel(label)}</span>;
 }
 
 interface BadgeProps {

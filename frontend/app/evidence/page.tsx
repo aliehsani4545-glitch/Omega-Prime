@@ -125,7 +125,7 @@ export default function EvidencePage() {
 
   return (
     <div>
-      <div className="page-title">Evidence Explorer</div>
+      <div className="page-title">Evidence</div>
       <div className="page-subtitle">
         Expectation gaps, reality divergence, pre-consensus information advantage, and narrative monitoring
       </div>

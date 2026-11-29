@@ -7,6 +7,7 @@ import { api } from '../../lib/api';
 import { Loading } from '../../components/Loading';
 import { Pill } from '../../components/Pill';
 import { Bar } from '../../components/Bar';
+import { formatLabel } from '../../lib/format';
 
 export default function SignalsPage() {
   const { data: signals, loading, error } = useApi(() => api.signals());
@@ -43,7 +44,7 @@ export default function SignalsPage() {
 
   return (
     <div>
-      <div className="page-title">Signal Lab</div>
+      <div className="page-title">Signals</div>
       <div className="page-subtitle">
         {(signals || []).length} signals — value &amp; velocity bars show diverging scale (−1 to +1)
       </div>
@@ -121,7 +122,7 @@ export default function SignalsPage() {
             {filtered.map((s, i) => (
               <tr key={s.id || i}>
                 <td>
-                  <span className="tag">{s.family}</span>
+                  <span className="tag">{formatLabel(s.family)}</span>
                 </td>
                 <td style={{ fontSize: 12 }}>{s.name}</td>
                 <td className="mono" style={{ color: 'var(--clr-accent)' }}>{s.ticker || ''}</td>

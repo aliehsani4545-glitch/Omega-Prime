@@ -8,6 +8,7 @@ import { Loading } from '../../components/Loading';
 import { Pill } from '../../components/Pill';
 import { Bar } from '../../components/Bar';
 import type { Thesis, ThesisStatus } from '../../lib/types';
+import { formatLabel } from '../../lib/format';
 
 function fmt(n: number | undefined) {
   return n !== undefined ? (n * 100).toFixed(0) + '%' : '—';
@@ -31,16 +32,16 @@ function ThesisCard({ thesis }: { thesis: Thesis }) {
     <div className="thesis-card">
       <div className="thesis-card-header" onClick={() => setExpanded(!expanded)}>
         <span className="thesis-identity">{thesis.identity || thesis.id || 'Unnamed'}</span>
-        {thesis.category && <span className="thesis-category">{thesis.category}</span>}
+        {thesis.category && <span className="thesis-category">{formatLabel(thesis.category)}</span>}
         {thesis.status && <Pill label={thesis.status} variant={thesis.status as ThesisStatus} />}
         <div className="thesis-bars">
-          <span className="thesis-bar-item" style={{ fontFamily: 'monospace' }}>
+          <span className="thesis-bar-item num">
             Conv: {fmt(thesis.conviction)}
           </span>
-          <span className="thesis-bar-item" style={{ fontFamily: 'monospace' }}>
+          <span className="thesis-bar-item num">
             Conf: {fmt(thesis.confidence)}
           </span>
-          <span className="thesis-bar-item" style={{ fontFamily: 'monospace' }}>
+          <span className="thesis-bar-item num">
             Crowd: {fmt(thesis.crowding)}
           </span>
           <span className="thesis-bar-item mono" style={{ color: velColor(thesis.confidenceVelocity) }}>
@@ -217,7 +218,7 @@ export default function ThesesPage() {
 
   return (
     <div>
-      <div className="page-title">Thesis Monitor</div>
+      <div className="page-title">Theses</div>
       <div className="page-subtitle">
         {(theses || []).length} theses tracked — click a card to expand
       </div>

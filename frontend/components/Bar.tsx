@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { formatLabel } from '../lib/format';
 
 interface BarProps {
   value: number; // 0..1 or -1..1
@@ -9,6 +10,8 @@ interface BarProps {
   showValue?: boolean;
   diverging?: boolean; // if true, treat 0 as center (-1..1)
   height?: number;
+  emphasis?: boolean; // highlight the leading row
+  rawLabel?: boolean; // show label as-is (no formatting)
 }
 
 export function Bar({
@@ -18,7 +21,9 @@ export function Bar({
   color,
   showValue = true,
   diverging = false,
-  height = 10,
+  height = 8,
+  emphasis = false,
+  rawLabel = false,
 }: BarProps) {
   const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -35,13 +40,17 @@ export function Bar({
     const norm = clamp(value / max, 0, 1);
     widthPct = norm * 100;
     leftPct = 0;
-    barColor = color || 'var(--clr-accent)';
+    barColor = color || (emphasis ? 'var(--clr-accent)' : 'var(--bar-neutral)');
   }
 
   return (
-    <div className="bar-wrapper">
-      {label && <span className="bar-label">{label}</span>}
-      <div className="bar-track" style={{ height }}>
+    <div className={`bar-wrapper${emphasis ? ' is-emphasis' : ''}`}>
+      {label && (
+        <span className="bar-label" title={label}>
+          {rawLabel ? label : formatLabel(label)}
+        </span>
+      )}
+      <div className="bar-track" style={{ height }} aria-hidden="true">
         {diverging && <div className="bar-center-line" />}
         <div
           className="bar-fill"
@@ -54,7 +63,7 @@ export function Bar({
         />
       </div>
       {showValue && (
-        <span className="bar-value mono">
+        <span className="bar-value">
           {typeof value === 'number' ? value.toFixed(2) : value}
         </span>
       )}
