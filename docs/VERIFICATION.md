@@ -1,6 +1,6 @@
 # Backtest + Optimizer Verification
 
-Independent, adversarial audit of the backtesting and weight-optimization
+Adversarial self-review of the backtesting and weight-optimization
 subsystem. Goal: try to prove the loop is methodologically broken (lookahead
 bias, data leakage, non-determinism, overfitting passed off as improvement),
 then encode each disproof attempt as a test that FAILS if the flaw existed.

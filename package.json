@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Omega Prime X — Autonomous Market Intelligence Organism. Optimizes for Expectation Expansion Potential (EEP) and Reality Divergence ahead of consensus.",
+  "description": "Equity research pipeline prototype (TypeScript, Fastify, Next.js) running on simulated data.",
   "license": "MIT",
   "engines": {
     "node": ">=20"
@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "tsc -p tsconfig.build.json || true"
+    "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
     "@fastify/cors": "^9.0.1",

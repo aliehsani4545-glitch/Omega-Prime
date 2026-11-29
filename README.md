@@ -1,19 +1,49 @@
-# Omega Prime X — Autonomous Market Intelligence Organism
+# Omega Prime X — Equity Research Pipeline Prototype
 
-> Identify situations where **future reality is likely to exceed current market
-> expectations — before broad consensus recognizes the change.**
+> **Status: research prototype running on simulated data.** All market,
+> fundamental and alternative data comes from deterministic mock connectors
+> and a seeded synthetic universe. No live data sources are connected. Nothing
+> here is investment advice.
 
-Omega Prime X is an institutional-grade research platform that optimizes for
-**Expectation Expansion Potential (EEP)** and **Reality Divergence**, not
-popularity or hype. It thinks in *theses*, *causal chains*, and *market
-regimes* — and attacks its own conclusions before surfacing them.
+Omega Prime X explores one question: how would you structure software that
+looks for companies whose business reality may be moving ahead of market
+expectations? It models that question with explicit *theses*, *causal
+chains* and *market regimes*, and runs a "skeptic" layer that tries to
+reject each candidate before it is surfaced.
 
-It is a real, runnable software system: a TypeScript monorepo with a Fastify
-intelligence backend, a Next.js research cockpit, an agent framework, a causal
-graph engine, an adaptive scoring engine, a skeptic layer, a learning loop, and
-full provenance/audit. **It runs locally with zero external dependencies** (a
-deterministic, seeded in-memory datastore), and upgrades cleanly to Postgres +
-live data connectors.
+What is in the repository:
+
+- A TypeScript monorepo with a **Fastify** API and a **Next.js** dashboard.
+- Domain engines for regime classification, scoring, causal-graph queries
+  and thesis tracking.
+- A **leakage-checked backtest** and a weight optimizer that uses a
+  time-ordered train/validation split.
+- **40 Vitest tests** covering scoring, regime logic, the causal graph, the
+  pipeline and the backtest.
+- An in-memory datastore by default. Postgres is optional, with a schema in
+  `database/schema.sql`.
+
+## Verified locally
+
+Checked on Node 20+ (2026-11-29):
+
+| Check | Command | Result |
+|---|---|---|
+| Type check | `npm run typecheck` | passes |
+| Tests | `npm test` | 40 / 40 passing |
+| Backend build | `npm run build` | passes |
+| Frontend build | `cd frontend && npx next build` | passes |
+
+## Known limitations
+
+- All data is synthetic, so scores show how the pipeline behaves. They are not
+  evidence of predictive power.
+- The "agents" are deterministic heuristics. LLM-backed reasoning is only an
+  interface (`OMEGA_AGENT_MODE`).
+- Postgres persistence is basic and there is no authentication on the API.
+  The project is meant to run locally only.
+- `docs/VERIFICATION.md` is a self-review written alongside the code, not an
+  external audit.
 
 ---
 
@@ -115,7 +145,7 @@ down.
 > **v1.1** added a closed temporal + learning loop (history → backtest →
 > optimizer → applied weights), agent Bull-vs-Skeptic debate, and causal edge
 > decay. See [`CHANGELOG.md`](./CHANGELOG.md) and
-> [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) (independent audit).
+> [`docs/VERIFICATION.md`](./docs/VERIFICATION.md) (self-review of the backtest).
 
 See [`architecture.md`](./architecture.md) for the full design and
 [`docs/API.md`](./docs/API.md) for the HTTP API.
