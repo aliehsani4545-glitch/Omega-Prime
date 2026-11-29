@@ -96,6 +96,18 @@ down.
 
 ---
 
+## Screenshots
+
+| Market regime | Candidates |
+|---|---|
+| ![Market regime page](docs/screenshots/regime.png) | ![Candidates page](docs/screenshots/candidates.png) |
+
+Dark theme and phone layout: [candidates (dark)](docs/screenshots/candidates-dark.png) ·
+[regime on a 375 px screen](docs/screenshots/regime-mobile.jpg).
+
+The dashboard has a light and a dark theme, a collapsible navigation drawer
+below 1024 px, and a permanent "Simulated data" notice in the top bar.
+
 ## What you can do in the cockpit
 
 | Panel | What it shows |

@@ -6,6 +6,7 @@ import { api } from '../../lib/api';
 import { Loading } from '../../components/Loading';
 import { Bar } from '../../components/Bar';
 import type { CausalGraph, CausalQueryResult, CausalBeneficiary } from '../../lib/types';
+import { formatLabel } from '../../lib/format';
 
 const ORDER_LABELS = ['1st Order', '2nd Order', '3rd Order', '4th Order'];
 
@@ -72,7 +73,7 @@ function CausalSVG({ result }: { result: CausalQueryResult }) {
             return (
               <g key={`${order}-${idx}`}>
                 <rect x={x} y={y} width={COL_W} height={24} rx={3}
-                  fill="rgba(28,33,40,0.9)" stroke={nodeColor(w)} strokeWidth={1} />
+                  fill="var(--bg-surface2)" stroke={nodeColor(w)} strokeWidth={1} />
                 <text x={x + 6} y={y + 10} fill="var(--text-primary)" fontSize={10} fontFamily="monospace">
                   {(item.node?.ticker || item.node?.label || item.node?.id || '?').substring(0, 18)}
                 </text>
@@ -137,12 +138,12 @@ export default function CausalPage() {
 
   return (
     <div>
-      <div className="page-title">Causal Graph Explorer</div>
+      <div className="page-title">Causal graph</div>
       <div className="page-subtitle">Trace causal transmission paths through the market structure</div>
 
       <div className="causal-controls">
         <label>
-          From Node:
+          From node:
           <input
             type="text"
             value={fromNode}
@@ -152,25 +153,27 @@ export default function CausalPage() {
           />
         </label>
         <div className="slider-row">
-          <label>Max Order:</label>
+          <label>Max. order:</label>
           <input
             type="range" min={1} max={6} step={1}
+            aria-label="Maximum causal order"
             value={maxOrder}
             onChange={(e) => setMaxOrder(Number(e.target.value))}
           />
           <span className="slider-val">{maxOrder}</span>
         </div>
         <div className="slider-row">
-          <label>Min Weight:</label>
+          <label>Min. weight:</label>
           <input
             type="range" min={0} max={1} step={0.05}
+            aria-label="Minimum edge weight"
             value={minWeight}
             onChange={(e) => setMinWeight(Number(e.target.value))}
           />
           <span className="slider-val">{minWeight.toFixed(2)}</span>
         </div>
         <button className="btn-query" onClick={handleQuery} disabled={querying}>
-          {querying ? 'Querying…' : 'Run Query'}
+          {querying ? 'Querying…' : 'Run query'}
         </button>
       </div>
 
@@ -242,11 +245,11 @@ export default function CausalPage() {
         </>
       )}
 
-      <div className="section-title">Full Causal Graph</div>
+      <div className="section-title">Full causal graph</div>
       {graphLoading && <Loading />}
       {graphError && <Loading error={graphError} />}
       {graph && (
-        <div className="two-col">
+        <div>
           <div className="panel">
             <div className="panel-title">Nodes ({(graph.nodes || []).length})</div>
             <div className="table-scroll" style={{ maxHeight: 340, overflowY: 'auto' }}>
@@ -258,7 +261,7 @@ export default function CausalPage() {
                   {(graph.nodes || []).map((n, i) => (
                     <tr key={i}>
                       <td className="mono" style={{ fontSize: 11 }}>{n.id}</td>
-                      <td><span className="tag">{n.type}</span></td>
+                      <td><span className="tag">{formatLabel(n.type)}</span></td>
                       <td style={{ fontSize: 12 }}>{n.label}</td>
                       <td className="mono" style={{ color: 'var(--clr-accent)' }}>{n.ticker || ''}</td>
                     </tr>
@@ -279,7 +282,7 @@ export default function CausalPage() {
                     <tr key={i}>
                       <td className="mono" style={{ fontSize: 10 }}>{e.from}</td>
                       <td className="mono" style={{ fontSize: 10 }}>{e.to}</td>
-                      <td style={{ fontSize: 11 }}>{e.relation}</td>
+                      <td style={{ fontSize: 12 }}>{formatLabel(e.relation)}</td>
                       <td className="mono">{e.weight?.toFixed(2)}</td>
                       <td className="mono">{e.confidence?.toFixed(2)}</td>
                     </tr>

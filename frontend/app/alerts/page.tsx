@@ -95,7 +95,7 @@ export default function AlertsPage() {
 
   return (
     <div>
-      <div className="page-title">Alert Center</div>
+      <div className="page-title">Alerts</div>
       <div className="page-subtitle">
         {unacked.length} unacknowledged alerts — {(alerts || []).length} total
       </div>

@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import { PIPELINE_UPDATED_EVENT } from './format';
 
 export interface UseApiState<T> {
   data: T | null;
@@ -30,6 +31,12 @@ export function useApi<T>(fetcher: () => Promise<T>): UseApiState<T> {
 
   useEffect(() => {
     load();
+  }, [load]);
+
+  // Refetch when the pipeline is re-run from the top bar.
+  useEffect(() => {
+    window.addEventListener(PIPELINE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(PIPELINE_UPDATED_EVENT, load);
   }, [load]);
 
   return { data, loading, error, refetch: load };

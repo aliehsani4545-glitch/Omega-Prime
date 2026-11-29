@@ -76,7 +76,7 @@ export default function BacktestPage() {
 
   return (
     <div>
-      <div className="page-title">Backtest &amp; Optimizer</div>
+      <div className="page-title">Backtest and optimizer</div>
       <div className="page-subtitle">
         Out-of-sample validation of the SR scoring system. The optimizer trains on in-sample periods
         and reports out-of-sample validation metrics — it only auto-applies when out-of-sample

@@ -205,7 +205,7 @@ export default function DebatesPage() {
 
   return (
     <div>
-      <div className="page-title">Reconciliation Debates</div>
+      <div className="page-title">Reconciliation debates</div>
       <div className="page-subtitle">
         Bull vs. skeptic adversarial debates — each ticker is evaluated across multiple claim rounds
         with per-claim strength scoring and a conviction delta

@@ -3,44 +3,87 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const NAV_ITEMS = [
-  { href: '/', label: 'Regime', icon: '◈' },
-  { href: '/theses', label: 'Theses', icon: '◉' },
-  { href: '/candidates', label: 'Candidates', icon: '◎' },
-  { href: '/causal', label: 'Causal Graph', icon: '⬡' },
-  { href: '/signals', label: 'Signals', icon: '⊞' },
-  { href: '/evidence', label: 'Evidence', icon: '◇' },
-  { href: '/learning', label: 'Learning', icon: '◈' },
-  { href: '/alerts', label: 'Alerts', icon: '⚐' },
-  { href: '/backtest', label: 'Backtest', icon: '⊟' },
-  { href: '/debates', label: 'Debates', icon: '⊕' },
+const NAV_GROUPS = [
+  {
+    title: 'Market',
+    items: [
+      { href: '/', label: 'Regime' },
+      { href: '/signals', label: 'Signals' },
+      { href: '/evidence', label: 'Evidence' },
+    ],
+  },
+  {
+    title: 'Research',
+    items: [
+      { href: '/theses', label: 'Theses' },
+      { href: '/candidates', label: 'Candidates' },
+      { href: '/causal', label: 'Causal graph' },
+      { href: '/debates', label: 'Debates' },
+    ],
+  },
+  {
+    title: 'Validation',
+    items: [
+      { href: '/backtest', label: 'Backtest' },
+      { href: '/learning', label: 'Learning' },
+      { href: '/alerts', label: 'Alerts' },
+    ],
+  },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  open: boolean;
+  onNavigate: () => void;
+}
+
+export function Sidebar({ open, onNavigate }: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="sidebar">
-      <div className="sidebar-brand">
-        <span className="sidebar-brand-icon">Ω</span>
-        <span className="sidebar-brand-text">Omega Prime X</span>
-      </div>
-      <ul className="sidebar-nav">
-        {NAV_ITEMS.map((item) => {
-          const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
-          return (
-            <li key={item.href}>
-              <Link href={item.href} className={`sidebar-link${active ? ' active' : ''}`}>
-                <span className="sidebar-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="sidebar-footer">
-        <span className="sidebar-footer-text">Institutional Intelligence</span>
-      </div>
-    </nav>
+    <>
+      <nav id="primary-nav" className={`sidebar${open ? ' is-open' : ''}`} aria-label="Primary">
+        <div className="sidebar-brand">
+          <span className="sidebar-brand-text">Omega Prime X</span>
+          <span className="sidebar-brand-sub">Equity research prototype</span>
+        </div>
+        <div className="sidebar-nav">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.title} className="sidebar-group">
+              <div className="sidebar-group-title" id={`nav-${group.title}`}>
+                {group.title}
+              </div>
+              <ul aria-labelledby={`nav-${group.title}`}>
+                {group.items.map((item) => {
+                  const active =
+                    item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={`sidebar-link${active ? ' active' : ''}`}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={onNavigate}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="sidebar-footer">
+          Simulated data from deterministic mock connectors.
+          <br />
+          Not investment advice.
+        </div>
+      </nav>
+      <div
+        className={`sidebar-backdrop${open ? ' is-open' : ''}`}
+        onClick={onNavigate}
+        aria-hidden="true"
+      />
+    </>
   );
 }
